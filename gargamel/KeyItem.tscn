@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://cqtyi1bjviuiq"]
+
+[ext_resource type="Texture2D" uid="uid://itgn0rvdkdk1" path="res://assets/Katana.png" id="1_gslri"]
+[ext_resource type="Script" uid="uid://d1uxiym2ynw2r" path="res://KeyItem.cs" id="1_ljcgb"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ljcgb"]
+radius = 27.0
+height = 64.0
+
+[node name="KeyItem" type="Area2D" unique_id=1854634548]
+script = ExtResource("1_ljcgb")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1596316555]
+shape = SubResource("CapsuleShape2D_ljcgb")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=321527636]
+position = Vector2(1, -2)
+scale = Vector2(0.07421875, 0.07421875)
+texture = ExtResource("1_gslri")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

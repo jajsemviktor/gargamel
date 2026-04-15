@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://tfoo8vimv44f"]
+
+[ext_resource type="Script" uid="uid://casakf5kywr3h" path="res://scripts/Enemy.cs" id="1_s7bn3"]
+[ext_resource type="Texture2D" uid="uid://rue7x32ge6ca" path="res://assets/typecek.png" id="1_tt7e2"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_gqquq"]
+radius = 16.0
+height = 58.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_s7bn3"]
+radius = 17.0
+height = 62.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_s7bn3"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2hac7"]
+bg_color = Color(0.8392157, 0, 0, 1)
+
+[node name="Enemy" type="CharacterBody2D" unique_id=1127880153]
+position = Vector2(796, 1040)
+script = ExtResource("1_s7bn3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=632900851]
+shape = SubResource("CapsuleShape2D_gqquq")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=92268458]
+position = Vector2(-9.536743e-07, -1.0000019)
+scale = Vector2(0.06377551, 0.06377551)
+texture = ExtResource("1_tt7e2")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=2019178268]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=199800608]
+position = Vector2(0, -1)
+shape = SubResource("CapsuleShape2D_s7bn3")
+
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=382092701]
+offset_left = -13.0
+offset_top = -43.0
+offset_right = 16.0
+offset_bottom = -35.0
+theme_override_styles/background = SubResource("StyleBoxFlat_s7bn3")
+theme_override_styles/fill = SubResource("StyleBoxFlat_2hac7")
+max_value = 5.0
+show_percentage = false
+
+[node name="RayCast2D" type="RayCast2D" parent="." unique_id=656463999]
